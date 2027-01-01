@@ -1,0 +1,1814 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Chú hề Trần Thịnh</title>
+    <meta
+      name="claude:search"
+      content="Website giới thiệu chú hề Trần Thịnh gồm năm phần: về tôi, công ty, chương trình đã dẫn, sự kiện tiêu biểu và liên hệ. Giao diện kem vàng kim - san hô - xanh dương, có chế độ đêm và hiệu ứng cuộn."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Biến màu & chủ đề (đồng bộ theo ảnh minh họa: kem ấm, vàng kim, san hô, xanh dương) */
+      :root {
+        --bg: #fdf9f2;
+        --alt: #f6ebe0;
+        --card: #ffffff;
+        --ink: #1f3b64;
+        --mut: #6d645b;
+        --red: #f08a7e;
+        --deep: #1f5da8;
+        --gold: #d6a349;
+        --on: #ffffff;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #161b26;
+          --alt: #202736;
+          --card: #273042;
+          --ink: #f7efe4;
+          --mut: #c4b9aa;
+          --red: #e48a7f;
+          --deep: #e8bd68;
+          --gold: #e8bd68;
+          --on: #151b26;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #161b26;
+        --alt: #202736;
+        --card: #273042;
+        --ink: #f7efe4;
+        --mut: #c4b9aa;
+        --red: #e48a7f;
+        --deep: #e8bd68;
+        --gold: #e8bd68;
+        --on: #151b26;
+        color-scheme: dark;
+      }
+
+      /* Reset & vùng an toàn màn hình */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px));
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.7 "Be Vietnam Pro",
+          system-ui,
+          sans-serif;
+        overflow-x: hidden;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        background: var(--bg);
+        z-index: 21;
+      }
+
+      /* Typography & liên kết */
+      h1,
+      h2,
+      h3 {
+        font-family: "Baloo 2", system-ui, sans-serif;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(2.8rem, 10vw, 6.5rem);
+        color: var(--deep);
+      }
+      h2 {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        color: var(--deep);
+        margin-bottom: 20px;
+      }
+      h3 {
+        font-size: 1.35rem;
+      }
+      a {
+        color: inherit;
+      }
+      ul {
+        list-style: none;
+      }
+      p {
+        max-width: 60ch;
+      }
+
+      /* Thanh điều hướng cố định & chỉ báo cuộn */
+      header {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 20;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 4vw;
+        border-bottom: 2px solid var(--gold);
+      }
+      nav {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        flex: 1;
+        white-space: nowrap;
+        scrollbar-width: none;
+      }
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+      nav a {
+        text-decoration: none;
+        padding: 6px 14px;
+        border-radius: 99px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      nav a.on {
+        background: var(--deep);
+        color: var(--on);
+      }
+
+      /* Nút đổi chế độ ngày/đêm dạng biểu tượng */
+      #mode {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        width: 58px;
+        height: 32px;
+        padding: 3px;
+        border: 2px solid var(--gold);
+        border-radius: 99px;
+        background: var(--card);
+        color: var(--deep);
+        cursor: pointer;
+        flex-shrink: 0;
+        transition:
+          background 0.25s,
+          border-color 0.25s,
+          transform 0.15s;
+      }
+      #mode:active {
+        transform: scale(0.95);
+      }
+      #mode svg {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 16px;
+        z-index: 1;
+        transition:
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+          opacity 0.25s;
+      }
+      #mode .ic-sun {
+        color: var(--gold);
+      }
+      #mode .ic-moon {
+        color: var(--ink);
+      }
+      #mode::before {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--deep);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+        transition:
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+          background 0.25s;
+      }
+      :root[data-theme="dark"] #mode::before {
+        transform: translateX(26px);
+        background: var(--gold);
+      }
+      :root[data-theme="dark"] #mode .ic-sun {
+        opacity: 0.45;
+        transform: rotate(-35deg) scale(0.85);
+      }
+      :root[data-theme="dark"] #mode .ic-moon {
+        color: var(--on);
+        transform: scale(1.05);
+      }
+      :root:not([data-theme="dark"]) #mode .ic-sun {
+        color: var(--on);
+        transform: scale(1.05);
+      }
+      :root:not([data-theme="dark"]) #mode .ic-moon {
+        opacity: 0.45;
+        transform: rotate(25deg) scale(0.85);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) #mode::before {
+          transform: translateX(26px);
+          background: var(--gold);
+        }
+        :root:not([data-theme="light"]) #mode .ic-sun {
+          opacity: 0.45;
+          transform: rotate(-35deg) scale(0.85);
+        }
+        :root:not([data-theme="light"]) #mode .ic-moon {
+          color: var(--on);
+          transform: scale(1.05);
+        }
+      }
+      #bar {
+        position: absolute;
+        left: 0;
+        bottom: -7px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--gold);
+        will-change: transform;
+      }
+
+      /* Bố cục các khu vực */
+      section {
+        min-height: 90vh;
+        padding: 80px 6vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: clip;
+      }
+      section:nth-of-type(even) {
+        background: var(--alt);
+      }
+      .in {
+        width: 100%;
+        max-width: 1080px;
+        margin: auto;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        gap: 40px;
+        align-items: center;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--deep);
+        color: var(--on);
+        padding: 12px 26px;
+        border-radius: 99px;
+        font-weight: 600;
+        text-decoration: none;
+        margin: 24px 10px 0 0;
+        border: 2px solid var(--gold);
+      }
+
+      /* Khung ảnh & hiệu ứng trang trí */
+      .ph {
+        aspect-ratio: 4/5;
+        max-width: 380px;
+        width: 100%;
+        margin: auto;
+        border-radius: 999px 999px 24px 24px;
+        border: 3px solid var(--gold);
+        background: repeating-conic-gradient(
+          from 0deg at 50% 0,
+          var(--red) 0 10deg,
+          var(--card) 10deg 20deg
+        );
+        display: grid;
+        place-items: center;
+      }
+      .ph span {
+        background: var(--card);
+        padding: 10px 18px;
+        border-radius: 99px;
+        font-weight: 600;
+        border: 1.5px solid var(--gold);
+      }
+      .ball {
+        position: absolute;
+        border-radius: 50%;
+        background: var(--red);
+        opacity: 0.38;
+        pointer-events: none;
+        will-change: transform;
+      }
+      .curtain {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 51%;
+        z-index: 3;
+        background: repeating-linear-gradient(
+          90deg,
+          #e8bd68 0 30px,
+          #c48b32 30px 60px
+        );
+        pointer-events: none;
+      }
+      .l {
+        left: 0;
+        --to: -101%;
+      }
+      .r {
+        right: 0;
+        --to: 101%;
+      }
+      /* Chạy mở rèm khi section cha có .open (hoặc tự chạy nếu không có JS) */
+      .open .curtain {
+        animation: open 1.4s 0.35s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+      }
+      html:not(.js) .curtain {
+        animation: open 1.4s 0.4s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+      }
+      @keyframes open {
+        to {
+          transform: translateX(var(--to));
+          visibility: hidden;
+        }
+      }
+
+      /* Timeline chương trình đã dẫn */
+      .line {
+        position: relative;
+        padding-left: 34px;
+      }
+      .line::before {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 0;
+        width: 4px;
+        height: 100%;
+        background: var(--card);
+        border-radius: 4px;
+      }
+      .line-fill {
+        position: absolute;
+        left: 6px;
+        top: 0;
+        width: 4px;
+        height: 100%;
+        background: var(--gold);
+        border-radius: 4px;
+        transform-origin: top;
+        transform: scaleY(0);
+        z-index: 1;
+        pointer-events: none;
+        will-change: transform;
+      }
+      .line li {
+        position: relative;
+        padding: 14px 0;
+      }
+      .line li::before {
+        content: "";
+        position: absolute;
+        left: -34px;
+        top: 22px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--red);
+        border: 2px solid var(--gold);
+        z-index: 2;
+      }
+
+      /* Thanh cuộn ngang sự kiện tiêu biểu */
+      .rail {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 16px;
+      }
+      .ev {
+        flex: 0 0 min(80%, 340px);
+        scroll-snap-align: start;
+        background: var(--card);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 2px solid var(--gold);
+      }
+      .ev-thumb {
+        height: 200px;
+        background:
+          radial-gradient(circle, var(--card) 18%, transparent 19%) 0 0/36px
+            36px,
+          var(--red);
+      }
+      /* Đảm bảo ảnh sự kiện phủ kín khung .ev-thumb (mới thêm) */
+      .ev-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .ev article {
+        padding: 18px;
+      }
+
+      /* Thống kê, liên hệ & chân trang */
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        margin-top: 28px;
+      }
+      .stats b {
+        display: block;
+        font:
+          800 2.4rem "Baloo 2",
+          sans-serif;
+        color: var(--red);
+      }
+      .contact li {
+        padding: 12px 0;
+        border-bottom: 2px dashed var(--gold);
+      }
+      blockquote {
+        font:
+          600 clamp(1.5rem, 3.5vw, 2.2rem)/1.4 "Baloo 2",
+          sans-serif;
+        color: var(--deep);
+      }
+      footer {
+        text-align: center;
+        padding: 28px;
+        color: var(--mut);
+      }
+
+      /* Hiệu ứng xuất hiện & tôn trọng reduced-motion */
+      .js .rv {
+        opacity: 0;
+        transform: translateY(40px) scale(0.97);
+        transition: 0.8s;
+      }
+      .js .rv.show {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .curtain {
+          display: none;
+        }
+        .js .rv,
+        #mode,
+        #mode::before,
+        #mode svg {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+
+      /* Khung hiển thị logo công ty tỉ lệ 4/3, nền sạch để nổi bật logo đỏ */
+      .company-ph {
+        aspect-ratio: 4 / 3;
+        width: 100%;
+        max-width: 480px;
+        margin: auto;
+        padding: 16px;
+        border-radius: 20px;
+        border: 3px solid var(--gold);
+        background: var(--card);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+      }
+
+      .company-ph img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+
+      /* Khu vực Dịch vụ trọn gói sinh nhật (mới thêm) */
+      #dichvu {
+        position: relative;
+      }
+      .sv-gifts {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .sv-gift {
+        position: absolute;
+        opacity: 0.92;
+        filter: drop-shadow(0 10px 18px rgba(31, 59, 100, 0.12));
+      }
+      .sv-gift--br {
+        right: -12px;
+        bottom: -8px;
+        width: clamp(110px, 16vw, 175px);
+        transform: rotate(-8deg);
+      }
+      .sv-gift--tl {
+        left: -14px;
+        top: 22px;
+        width: clamp(76px, 10vw, 120px);
+        transform: rotate(12deg);
+        opacity: 0.8;
+      }
+      .sv-gift--tr {
+        right: 4%;
+        top: 34px;
+        width: clamp(58px, 7vw, 88px);
+        transform: rotate(-14deg);
+        opacity: 0.72;
+      }
+      .sv-gift--bl {
+        left: 3%;
+        bottom: 24px;
+        width: clamp(64px, 8vw, 96px);
+        transform: rotate(-10deg);
+        opacity: 0.72;
+      }
+      #dichvu .in {
+        position: relative;
+        z-index: 1;
+      }
+      .sv-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.15fr);
+        gap: 36px;
+        align-items: center;
+      }
+      @media (max-width: 860px) {
+        .sv-grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+      }
+      .sv-hero {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .sv-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--deep);
+        color: var(--on);
+        border: 2px solid var(--gold);
+        border-radius: 999px;
+        padding: 6px 22px;
+        font:
+          800 0.95rem/1.2 "Baloo 2",
+          sans-serif;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        box-shadow: 0 6px 14px rgba(31, 59, 100, 0.14);
+      }
+      .sv-pill .st {
+        color: var(--gold);
+        font-size: 0.85em;
+      }
+      .sv-title-wrap {
+        position: relative;
+        margin: 14px 0 8px;
+      }
+      .sv-crown {
+        position: absolute;
+        top: -22px;
+        right: 8%;
+        width: 44px;
+        height: 36px;
+        transform: rotate(14deg);
+        filter: drop-shadow(0 4px 6px rgba(31, 59, 100, 0.15));
+      }
+      .sv-title-main {
+        display: block;
+        font:
+          800 clamp(2.8rem, 6.2vw, 4.4rem)/0.95 "Baloo 2",
+          sans-serif;
+        letter-spacing: 0.02em;
+        color: var(--gold);
+        -webkit-text-stroke: 2.5px var(--ink);
+        paint-order: stroke fill;
+        text-shadow:
+          0 4px 0 var(--card),
+          0 7px 0 var(--ink);
+      }
+      .sv-title-sub {
+        display: block;
+        margin-top: 4px;
+        font:
+          800 clamp(1.8rem, 4vw, 2.7rem)/1.05 "Baloo 2",
+          sans-serif;
+        letter-spacing: 0.02em;
+        -webkit-text-stroke: 2px var(--ink);
+        paint-order: stroke fill;
+        text-shadow:
+          0 3px 0 var(--card),
+          0 5px 0 var(--ink);
+      }
+      .sv-title-sub span:nth-child(3n + 1) {
+        color: var(--red);
+      }
+      .sv-title-sub span:nth-child(3n + 2) {
+        color: var(--deep);
+      }
+      .sv-title-sub span:nth-child(3n) {
+        color: var(--gold);
+      }
+      .sv-ribbon {
+        display: inline-block;
+        margin: 12px 0 24px;
+        background: var(--red);
+        color: #fff;
+        padding: 9px 26px;
+        border-radius: 999px;
+        border: 2px solid var(--gold);
+        font:
+          800 0.92rem/1.3 "Baloo 2",
+          sans-serif;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        box-shadow: 0 8px 18px rgba(240, 138, 126, 0.35);
+      }
+      .sv-price-box {
+        position: relative;
+        width: min(100%, 360px);
+        background: var(--card);
+        border: 3px solid var(--gold);
+        border-radius: 26px;
+        padding: 28px 20px 18px;
+        box-shadow: 0 14px 30px rgba(31, 59, 100, 0.1);
+      }
+      .sv-price-badge {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, -52%);
+        white-space: nowrap;
+      }
+      .sv-price {
+        display: block;
+        font:
+          800 clamp(3.1rem, 7vw, 4.5rem)/1 "Baloo 2",
+          sans-serif;
+        color: var(--red);
+        -webkit-text-stroke: 2.5px var(--ink);
+        paint-order: stroke fill;
+        text-shadow: 0 5px 0 rgba(31, 59, 100, 0.16);
+      }
+      .sv-price small {
+        font-size: 0.58em;
+      }
+      .sv-vat {
+        margin-top: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--mut);
+        letter-spacing: 0.04em;
+      }
+      .sv-values {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+        max-width: 400px;
+        margin-top: 22px;
+      }
+      .sv-val {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--ink);
+      }
+      .sv-val-ic {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--card);
+        border: 2px solid var(--gold);
+        display: grid;
+        place-items: center;
+        color: var(--red);
+        font-size: 1.1rem;
+      }
+      .sv-list-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .sv-items {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .sv-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: var(--card);
+        border: 2px solid var(--gold);
+        border-radius: 999px;
+        padding: 8px 20px 8px 10px;
+        box-shadow: 0 6px 14px rgba(31, 59, 100, 0.07);
+        transition: transform 0.2s ease;
+      }
+      .sv-item:hover {
+        transform: translateX(4px);
+      }
+      .sv-item-ic {
+        flex: 0 0 48px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--alt);
+        border: 2px solid var(--gold);
+        display: grid;
+        place-items: center;
+        font-size: 1.45rem;
+      }
+      .sv-item-txt h3 {
+        font:
+          800 1.05rem/1.2 "Baloo 2",
+          sans-serif;
+        color: var(--deep);
+        text-transform: uppercase;
+      }
+      .sv-item-txt p {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--red);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        margin-top: 2px;
+      }
+
+      /* Bộ chuyển 2 gói dịch vụ (mới thêm) */
+      .sv-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+      .sv-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 2px solid var(--gold);
+        background: var(--card);
+        color: var(--ink);
+        font:
+          800 1rem/1.2 "Baloo 2",
+          sans-serif;
+        cursor: pointer;
+        box-shadow: 0 6px 14px rgba(31, 59, 100, 0.08);
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+      .sv-tab:hover {
+        transform: translateY(-2px);
+      }
+      .sv-tab[aria-selected="true"] {
+        background: var(--deep);
+        color: var(--on);
+      }
+      .sv-tab[data-target="sv-opt-1"][aria-selected="true"] {
+        background: var(--red);
+        color: #fff;
+      }
+      .sv-tab-price {
+        font-size: 0.9em;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: var(--alt);
+        color: var(--ink);
+      }
+      .sv-tab[aria-selected="true"] .sv-tab-price {
+        background: rgba(255, 255, 255, 0.22);
+        color: inherit;
+      }
+      .sv-grid[hidden] {
+        display: none;
+      }
+      .sv-opt--coral .sv-pill {
+        background: var(--red);
+        color: #fff;
+      }
+
+      /* Khu vực Hành trình / Câu chuyện thương hiệu (mới thêm) */
+      .story-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+        gap: 44px;
+        align-items: start;
+      }
+      @media (max-width: 860px) {
+        .story-grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+      }
+      .story-ph {
+        position: sticky;
+        top: 96px;
+      }
+      @media (max-width: 860px) {
+        .story-ph {
+          position: static;
+        }
+      }
+      .story-kicker {
+        display: inline-block;
+        padding: 5px 16px;
+        border-radius: 999px;
+        background: var(--deep);
+        color: var(--on);
+        border: 2px solid var(--gold);
+        font:
+          800 0.85rem/1.2 "Baloo 2",
+          sans-serif;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .story-sub {
+        font-size: 1.05rem;
+        font-style: italic;
+        color: var(--red);
+        font-weight: 600;
+        margin-bottom: 26px;
+      }
+      .story-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .story-step {
+        background: var(--card);
+        border: 2px solid var(--gold);
+        border-left: 6px solid var(--red);
+        border-radius: 20px;
+        padding: 22px 24px;
+        box-shadow: 0 8px 20px rgba(31, 59, 100, 0.06);
+      }
+      .story-step h3 {
+        color: var(--deep);
+        margin-bottom: 10px;
+        font-size: 1.25rem;
+      }
+      .story-step p + ul,
+      .story-step ul {
+        margin-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .story-step li {
+        position: relative;
+        padding-left: 18px;
+      }
+      .story-step li::before {
+        content: "✦";
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: var(--gold);
+        font-size: 0.85em;
+      }
+
+      /* Hiệu ứng chạy chữ hiển thị từ từ khi cuộn tới */
+      @keyframes storyUnroll {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+          clip-path: inset(0 100% 0 0);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          clip-path: inset(0 0 0 0);
+        }
+      }
+      .js .story-flow {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      .js .story-flow.is-visible {
+        animation: storyUnroll 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .js .story-flow,
+        .js .story-flow.is-visible {
+          opacity: 1;
+          transform: none;
+          clip-path: none;
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Điều hướng chính">
+        <a href="#congty">Công ty</a>
+        <a href="#hanhtrinh">Hành trình</a>
+        <a href="#chuongtrinh">Đã dẫn</a>
+        <a href="#tieubieu">Tiêu biểu</a>
+        <a href="#dichvu">Dịch vụ</a>
+        <a href="#lienhe">Liên hệ</a>
+      </nav>
+      <button
+        id="mode"
+        type="button"
+        aria-pressed="false"
+        aria-label="Bật chế độ đêm"
+        title="Chế độ ngày / đêm"
+      >
+        <svg
+          class="ic-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"
+          />
+        </svg>
+        <svg
+          class="ic-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+      <span id="bar" aria-hidden="true"></span>
+    </header>
+
+    <main>
+      <section id="congty" data-curtain>
+        <span class="curtain l" aria-hidden="true"></span>
+        <span class="curtain r" aria-hidden="true"></span>
+        <div class="in two">
+          <div class="rv company-ph">
+            <!-- Đổi đuôi file nếu ảnh của bạn là .jpg hoặc .webp -->
+            <img src="./image/logo.png" alt="Logo Trường Thịnh Media & Event" />
+          </div>
+          <div class="rv">
+            <h2>Về công ty</h2>
+            <p>
+              <strong>Trường Thịnh Media &amp; Event</strong> tổ chức sự kiện
+              thiếu nhi và gia đình: lên ý tưởng, dàn dựng, dẫn chương trình và
+              biểu diễn trọn gói.
+            </p>
+            <ul class="contact">
+              <li>
+                <h3>Tiệc sinh nhật, thôi nôi</h3>
+                Kịch bản riêng theo chủ đề bé thích.
+              </li>
+              <li>
+                <h3>Sự kiện trường học</h3>
+                Trung thu, 1/6, khai giảng, Giáng sinh.
+              </li>
+              <li>
+                <h3>Sự kiện doanh nghiệp</h3>
+                Ngày hội gia đình, khai trương.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Khu vực Hành trình / Câu chuyện thương hiệu (đổi từ #toi) -->
+      <section id="hanhtrinh" aria-labelledby="hanhtrinh-heading">
+        <span
+          class="ball"
+          data-p=".25"
+          style="width: 120px; height: 120px; top: 8%; right: 4%"
+        ></span>
+        <span
+          class="ball"
+          data-p="-.2"
+          style="width: 60px; height: 60px; bottom: 10%; left: 3%"
+        ></span>
+        <div class="in story-grid">
+          <div class="brand-story">
+            <span class="story-kicker story-flow">Hành trình</span>
+            <h2 id="hanhtrinh-heading" class="story-flow">
+              CÂU CHUYỆN THƯƠNG HIỆU (STORY) - TRƯỜNG THỊNH MEDIA
+            </h2>
+            <p class="story-sub story-flow">
+              Chuyên tổ chức tiệc sinh nhật &amp; sự kiện chuyên nghiệp
+            </p>
+
+            <div class="story-list">
+              <article class="story-step">
+                <h3 class="story-flow">1. Khởi Nguồn Đam Mê (The Genesis)</h3>
+                <p class="story-flow">
+                  Trường Thịnh Media ra đời từ niềm đam mê nghệ thuật, âm thanh
+                  ánh sáng và mong muốn lưu giữ những khoảnh khắc thiêng liêng,
+                  hạnh phúc nhất trong cuộc đời mỗi con người. Chúng tôi hiểu
+                  rằng, sinh nhật không chỉ đơn thuần là cột mốc đánh dấu sự
+                  trưởng thành thêm một tuổi, mà còn là dịp để gia đình, bạn bè
+                  quây quần, sẻ chia yêu thương và tạo nên những kỷ niệm vô giá
+                  theo năm tháng.
+                </p>
+              </article>
+
+              <article class="story-step">
+                <h3 class="story-flow">
+                  2. Sứ Mệnh &amp; Triết Lý Hoạt Động (Our Mission &amp;
+                  Philosophy)
+                </h3>
+                <ul>
+                  <li class="story-flow">
+                    <strong>Sứ mệnh:</strong> Biến mỗi buổi tiệc sinh nhật thành
+                    một tác phẩm nghệ thuật độc bản, mang dấu ấn cá nhân đậm nét
+                    của chủ nhân bữa tiệc.
+                  </li>
+                  <li class="story-flow">
+                    <strong>Triết lý:</strong>
+                    <em
+                      >"Tận tâm từ chi tiết nhỏ - Thăng hoa trong từng cảm
+                      xúc."</em
+                    >
+                    Trường Thịnh Media đặt trọn vẹn sự chỉn chu, sáng tạo và uy
+                    tín lên hàng đầu để mỗi sự kiện diễn ra đều vượt qua sự kỳ
+                    vọng của khách hàng.
+                  </li>
+                </ul>
+              </article>
+
+              <article class="story-step">
+                <h3 class="story-flow">
+                  3. Hành Trình Khẳng Định Uy Tín (The Journey)
+                </h3>
+                <p class="story-flow">
+                  Trải qua hành trình phát triển với hàng loạt dự án tổ chức sự
+                  kiện, tiệc sinh nhật, thôi nôi, kỷ niệm từ quy mô ấm cúng gia
+                  đình đến các sự kiện nghệ thuật lớn, Trường Thịnh Media đã
+                  khẳng định được vị thế vững chắc nhờ:
+                </p>
+                <ul>
+                  <li class="story-flow">
+                    <strong>Hệ thống thiết bị hiện đại:</strong> Âm thanh, ánh
+                    sáng, màn hình LED tiêu chuẩn chuyên nghiệp.
+                  </li>
+                  <li class="story-flow">
+                    <strong>Đội ngũ sáng tạo &amp; tận tâm:</strong> Đội ngũ
+                    biên kịch chương trình, kỹ thuật viên, MC, nghệ sĩ và nhân
+                    sự điều phối luôn làm việc với 200% năng lượng.
+                  </li>
+                  <li class="story-flow">
+                    <strong>Giải pháp trọn gói tối ưu:</strong> Từ ý tưởng
+                    concept độc quyền, trang trí không gian, kịch bản chương
+                    trình đến ẩm thực và dịch vụ biểu diễn nghệ thuật.
+                  </li>
+                </ul>
+              </article>
+
+              <article class="story-step">
+                <h3 class="story-flow">4. Tầm Nhìn Tương Lai (The Vision)</h3>
+                <p class="story-flow">
+                  Trường Thịnh Media hướng tới mục tiêu trở thành thương hiệu
+                  hàng đầu trong lĩnh vực tổ chức tiệc sinh nhật và sự kiện cá
+                  nhân tại Việt Nam, mang lại trải nghiệm cảm xúc thăng hoa và
+                  trọn vẹn nhất cho mọi khách hàng.
+                </p>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Hiệu ứng mở màn (rèm sân khấu) được chuyển sang phần Công ty -->
+
+      <section id="chuongtrinh">
+        <div class="in">
+          <h2>Chương trình, sự kiện đã dẫn</h2>
+          <div class="line">
+            <span id="fill" class="line-fill" aria-hidden="true"></span>
+            <ul>
+              <li class="rv">
+                <h3>Đêm hội Trăng Rằm</h3>
+                [Địa điểm], [năm]. MC kiêm biểu diễn ảo thuật.
+              </li>
+              <li class="rv">
+                <h3>Ngày Quốc tế Thiếu nhi 1/6</h3>
+                [Địa điểm], [năm]. Dẫn trò chơi sân khấu.
+              </li>
+              <li class="rv">
+                <h3>Giáng sinh cho bé</h3>
+                [Địa điểm], [năm]. Hoạt náo và phát quà.
+              </li>
+              <li class="rv">
+                <h3>Khai trương cửa hàng</h3>
+                [Địa điểm], [năm]. Tạo hình bong bóng.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="tieubieu">
+        <div class="in">
+          <h2>Sự kiện tiêu biểu</h2>
+          <p>Vuốt hoặc cuộn ngang để xem thêm.</p>
+          <br />
+          <!-- Đã chỉnh sửa: bỏ mô tả sự kiện, chỉ giữ khung ảnh hiển thị với 10 ô -->
+          <div
+            class="rail"
+            tabindex="0"
+            aria-label="Danh sách sự kiện tiêu biểu"
+          >
+            <div class="ev rv">
+              <img
+                class="ev-thumb"
+                src="./image/su-kien-1.jpg"
+                alt="Hình ảnh sự kiện tiêu biểu 1"
+                loading="lazy"
+              />
+            </div>
+            <div class="ev rv">
+              <img
+                class="ev-thumb"
+                src="./image/su-kien-2.jpg"
+                alt="Hình ảnh sự kiện tiêu biểu 1"
+                loading="lazy"
+              />
+            </div>
+            <div class="ev rv">
+              <img
+                class="ev-thumb"
+                src="./image/su-kien-3.jpg"
+                alt="Hình ảnh sự kiện tiêu biểu 1"
+                loading="lazy"
+              />
+            </div>
+            <div class="ev rv">
+              <img
+                class="ev-thumb"
+                src="./image/su-kien-4.jpg"
+                alt="Hình ảnh sự kiện tiêu biểu 1"
+                loading="lazy"
+              />
+            </div>
+            <div class="ev rv">
+              <img
+                class="ev-thumb"
+                src="./image/su-kien-5.jpg"
+                alt="Hình ảnh sự kiện tiêu biểu 1"
+                loading="lazy"
+              />
+            </div>
+            <div class="ev rv">
+              <img
+                class="ev-thumb"
+                src="./image/su-kien-6.jpg"
+                alt="Hình ảnh sự kiện tiêu biểu 1"
+                loading="lazy"
+              />
+            </div>
+           <div class="ev rv">
+              <img
+                class="ev-thumb"
+                src="./image/su-kien-7.jpg"
+                alt="Hình ảnh sự kiện tiêu biểu 1"
+                loading="lazy"
+              />
+            </div>
+            <div class="ev rv">
+              <img
+                class="ev-thumb"
+                src="./image/su-kien-8.jpg"
+                alt="Hình ảnh sự kiện tiêu biểu 1"
+                loading="lazy"
+              />
+            </div>
+            <div class="ev rv">
+              <img
+                class="ev-thumb"
+                src="./image/su-kien-9.jpg"
+                alt="Hình ảnh sự kiện tiêu biểu 1"
+                loading="lazy"
+              />
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Khu vực Dịch vụ trọn gói sinh nhật (mới thêm) -->
+      <section id="dichvu" aria-labelledby="dichvu-heading">
+        <div class="sv-gifts" aria-hidden="true">
+          <svg class="sv-gift sv-gift--tl" viewBox="0 0 120 120">
+            <rect
+              x="16"
+              y="42"
+              width="88"
+              height="64"
+              rx="10"
+              fill="var(--card)"
+              stroke="var(--gold)"
+              stroke-width="4"
+            />
+            <circle cx="38" cy="64" r="5" fill="var(--red)" opacity="0.45" />
+            <circle cx="82" cy="86" r="5" fill="var(--red)" opacity="0.45" />
+            <circle cx="36" cy="90" r="4" fill="var(--gold)" opacity="0.55" />
+            <rect x="52" y="42" width="16" height="64" fill="var(--red)" />
+            <rect
+              x="12"
+              y="30"
+              width="96"
+              height="18"
+              rx="6"
+              fill="var(--gold)"
+              stroke="var(--ink)"
+              stroke-width="2.5"
+            />
+            <path
+              d="M60 30 C44 10, 26 20, 42 30 Z M60 30 C76 10, 94 20, 78 30 Z"
+              fill="var(--red)"
+              stroke="var(--ink)"
+              stroke-width="2.5"
+            />
+          </svg>
+          <svg class="sv-gift sv-gift--tr" viewBox="0 0 120 120">
+            <rect
+              x="16"
+              y="42"
+              width="88"
+              height="64"
+              rx="10"
+              fill="var(--alt)"
+              stroke="var(--gold)"
+              stroke-width="4"
+            />
+            <rect x="52" y="42" width="16" height="64" fill="var(--deep)" />
+            <rect
+              x="12"
+              y="30"
+              width="96"
+              height="18"
+              rx="6"
+              fill="var(--red)"
+              stroke="var(--ink)"
+              stroke-width="2.5"
+            />
+            <path
+              d="M60 30 C44 10, 26 20, 42 30 Z M60 30 C76 10, 94 20, 78 30 Z"
+              fill="var(--gold)"
+              stroke="var(--ink)"
+              stroke-width="2.5"
+            />
+          </svg>
+          <svg class="sv-gift sv-gift--bl" viewBox="0 0 120 120">
+            <rect
+              x="16"
+              y="42"
+              width="88"
+              height="64"
+              rx="10"
+              fill="var(--card)"
+              stroke="var(--gold)"
+              stroke-width="4"
+            />
+            <rect x="52" y="42" width="16" height="64" fill="var(--gold)" />
+            <rect
+              x="12"
+              y="30"
+              width="96"
+              height="18"
+              rx="6"
+              fill="var(--deep)"
+              stroke="var(--gold)"
+              stroke-width="2.5"
+            />
+            <path
+              d="M60 30 C44 10, 26 20, 42 30 Z M60 30 C76 10, 94 20, 78 30 Z"
+              fill="var(--red)"
+              stroke="var(--ink)"
+              stroke-width="2.5"
+            />
+          </svg>
+          <svg class="sv-gift sv-gift--br" viewBox="0 0 120 120">
+            <rect
+              x="16"
+              y="42"
+              width="88"
+              height="64"
+              rx="10"
+              fill="var(--card)"
+              stroke="var(--gold)"
+              stroke-width="4"
+            />
+            <circle cx="34" cy="60" r="5" fill="var(--red)" opacity="0.45" />
+            <circle cx="84" cy="62" r="5" fill="var(--red)" opacity="0.45" />
+            <circle cx="36" cy="88" r="5" fill="var(--red)" opacity="0.45" />
+            <circle cx="82" cy="88" r="5" fill="var(--red)" opacity="0.45" />
+            <rect x="52" y="42" width="16" height="64" fill="var(--red)" />
+            <rect
+              x="12"
+              y="30"
+              width="96"
+              height="18"
+              rx="6"
+              fill="var(--red)"
+              stroke="var(--gold)"
+              stroke-width="2.5"
+            />
+            <path
+              d="M60 30 C42 8, 22 20, 40 30 Z M60 30 C78 8, 98 20, 80 30 Z"
+              fill="var(--red)"
+              stroke="var(--gold)"
+              stroke-width="2.5"
+            />
+          </svg>
+        </div>
+
+        <div class="in rv">
+          <!-- Thanh chọn 2 gói dịch vụ để khách tham khảo (mới thêm) -->
+          <div
+            class="sv-tabs"
+            role="tablist"
+            aria-label="Lựa chọn gói dịch vụ sinh nhật"
+          >
+            <button
+              class="sv-tab"
+              type="button"
+              role="tab"
+              id="tab-sv-1"
+              aria-selected="true"
+              aria-controls="sv-opt-1"
+              data-target="sv-opt-1"
+            >
+              <span>Gói 1 · Tiêu chuẩn</span>
+              <span class="sv-tab-price">5,599k</span>
+            </button>
+            <button
+              class="sv-tab"
+              type="button"
+              role="tab"
+              id="tab-sv-2"
+              aria-selected="false"
+              aria-controls="sv-opt-2"
+              data-target="sv-opt-2"
+            >
+              <span>Gói 2 · Cao cấp</span>
+              <span class="sv-tab-price">9,599k</span>
+            </button>
+          </div>
+
+          <!-- Option 1: Gói 5,599k (mới thêm theo ảnh 2) -->
+          <div
+            id="sv-opt-1"
+            class="sv-grid sv-opt--coral"
+            role="tabpanel"
+            aria-labelledby="tab-sv-1"
+          >
+            <div class="sv-hero">
+              <span class="sv-pill"
+                ><span class="st">★</span> Trọn gói
+                <span class="st">★</span></span
+              >
+              <div class="sv-title-wrap">
+                <svg class="sv-crown" viewBox="0 0 64 48" aria-hidden="true">
+                  <path
+                    d="M6 40 L10 14 L24 26 L32 8 L40 26 L54 14 L58 40 Z"
+                    fill="var(--gold)"
+                    stroke="var(--ink)"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <h2 id="dichvu-heading">
+                  <span class="sv-title-main">SINH NHẬT</span>
+                  <span class="sv-title-sub"
+                    ><span>H</span><span>A</span><span>P</span><span>P</span
+                    ><span>Y</span> <span>B</span><span>I</span><span>R</span
+                    ><span>T</span><span>H</span><span>D</span><span>A</span
+                    ><span>Y</span></span
+                  >
+                </h2>
+              </div>
+              <p class="sv-ribbon">Tạo nên kỷ niệm ngọt ngào cho bé yêu</p>
+
+              <div class="sv-price-box">
+                <span class="sv-pill sv-price-badge"
+                  ><span class="st">♥</span> Chi phí
+                  <span class="st">♥</span></span
+                >
+                <strong class="sv-price">5,599<small>k</small></strong>
+                <p class="sv-vat">( Chưa gồm VAT )</p>
+              </div>
+            </div>
+
+            <div class="sv-list-wrap">
+              <span class="sv-pill"
+                ><span class="st">★</span> Hạng mục
+                <span class="st">★</span></span
+              >
+              <ul class="sv-items">
+                <li class="sv-item">
+                  <span class="sv-item-ic" aria-hidden="true">🎈</span>
+                  <div class="sv-item-txt">
+                    <h3>1 Backdrop sinh nhật</h3>
+                    <p>Theo chủ đề ( Khung tròn 2,2m )</p>
+                  </div>
+                </li>
+                <li class="sv-item">
+                  <span class="sv-item-ic" aria-hidden="true">🤡</span>
+                  <div class="sv-item-txt">
+                    <h3>1 Chú hề đa năng</h3>
+                    <p>Giao lưu - Hoạt náo - Tạo bóng</p>
+                  </div>
+                </li>
+                <li class="sv-item">
+                  <span class="sv-item-ic" aria-hidden="true">🎩</span>
+                  <div class="sv-item-txt">
+                    <h3>1 Ảo thuật gia</h3>
+                    <p>Biểu diễn ảo thuật hấp dẫn</p>
+                  </div>
+                </li>
+                <li class="sv-item">
+                  <span class="sv-item-ic" aria-hidden="true">📷</span>
+                  <div class="sv-item-txt">
+                    <h3>1 Chụp ảnh suốt tiệc</h3>
+                    <p>Lưu giữ khoảnh khắc đáng yêu</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Option 2: Gói 9,599k (đã chỉnh sửa thành panel chuyển đổi) -->
+          <div
+            id="sv-opt-2"
+            class="sv-grid"
+            role="tabpanel"
+            aria-labelledby="tab-sv-2"
+            hidden
+          >
+            <div class="sv-hero">
+              <span class="sv-pill"
+                ><span class="st">★</span> Trọn gói
+                <span class="st">★</span></span
+              >
+              <div class="sv-title-wrap">
+                <svg class="sv-crown" viewBox="0 0 64 48" aria-hidden="true">
+                  <path
+                    d="M6 40 L10 14 L24 26 L32 8 L40 26 L54 14 L58 40 Z"
+                    fill="var(--gold)"
+                    stroke="var(--ink)"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <h2>
+                  <span class="sv-title-main">SINH NHẬT</span>
+                  <span class="sv-title-sub"
+                    ><span>H</span><span>A</span><span>P</span><span>P</span
+                    ><span>Y</span> <span>B</span><span>I</span><span>R</span
+                    ><span>T</span><span>H</span><span>D</span><span>A</span
+                    ><span>Y</span></span
+                  >
+                </h2>
+              </div>
+              <p class="sv-ribbon">Tạo nên kỷ niệm ngọt ngào cho bé yêu</p>
+
+              <div class="sv-price-box">
+                <span class="sv-pill sv-price-badge"
+                  ><span class="st">♥</span> Chi phí
+                  <span class="st">♥</span></span
+                >
+                <strong class="sv-price">9,599<small>k</small></strong>
+                <p class="sv-vat">( Chưa gồm VAT )</p>
+              </div>
+
+              <ul class="sv-values">
+                <li class="sv-val">
+                  <span class="sv-val-ic" aria-hidden="true">💡</span>
+                  <span>Sáng tạo không ngừng</span>
+                </li>
+                <li class="sv-val">
+                  <span class="sv-val-ic" aria-hidden="true">♡</span>
+                  <span>Tận tâm trong từng chi tiết</span>
+                </li>
+                <li class="sv-val">
+                  <span class="sv-val-ic" aria-hidden="true">💎</span>
+                  <span>Nâng tầm mọi sự kiện</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="sv-list-wrap">
+              <span class="sv-pill"
+                ><span class="st">★</span> Hạng mục
+                <span class="st">★</span></span
+              >
+              <ul class="sv-items">
+                <li class="sv-item">
+                  <span class="sv-item-ic" aria-hidden="true">🎪</span>
+                  <div class="sv-item-txt">
+                    <h3>1 Backdrop sinh nhật</h3>
+                    <p>Theo chủ đề</p>
+                  </div>
+                </li>
+                <li class="sv-item">
+                  <span class="sv-item-ic" aria-hidden="true">🧸</span>
+                  <div class="sv-item-txt">
+                    <h3>1 Mascot đón bé</h3>
+                  </div>
+                </li>
+                <li class="sv-item">
+                  <span class="sv-item-ic" aria-hidden="true">🤖</span>
+                  <div class="sv-item-txt">
+                    <h3>1 Robot khổng lồ</h3>
+                  </div>
+                </li>
+                <li class="sv-item">
+                  <span class="sv-item-ic" aria-hidden="true">🤡</span>
+                  <div class="sv-item-txt">
+                    <h3>1 Chú hề đa năng</h3>
+                    <p>Giao lưu - Hoạt náo - Tạo bóng</p>
+                  </div>
+                </li>
+                <li class="sv-item">
+                  <span class="sv-item-ic" aria-hidden="true">🎩</span>
+                  <div class="sv-item-txt">
+                    <h3>1 Ảo thuật gia</h3>
+                    <p>Biểu diễn ảo thuật hấp dẫn</p>
+                  </div>
+                </li>
+                <li class="sv-item">
+                  <span class="sv-item-ic" aria-hidden="true">🤹</span>
+                  <div class="sv-item-txt">
+                    <h3>1 Xiếc nghệ thuật</h3>
+                    <p>Biểu diễn đặc sắc - Ấn tượng</p>
+                  </div>
+                </li>
+                <li class="sv-item">
+                  <span class="sv-item-ic" aria-hidden="true">📷</span>
+                  <div class="sv-item-txt">
+                    <h3>1 Chụp ảnh suốt tiệc</h3>
+                    <p>Lưu giữ khoảnh khắc đáng yêu</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="lienhe">
+        <div class="in two">
+          <div class="rv">
+            <h2>Thông điệp</h2>
+            <blockquote>
+              “Một nụ cười của trẻ thơ là tràng pháo tay lớn nhất đời tôi.”
+            </blockquote>
+          </div>
+          <div class="rv">
+            <h2>Liên hệ</h2>
+            <ul class="contact">
+              <li>Điện thoại, Zalo: <strong>[0900 000 000]</strong></li>
+              <li>Email: <strong>[email@cuaban.vn]</strong></li>
+              <li>Facebook: <strong>[đường dẫn trang]</strong></li>
+              <li>Địa chỉ: <strong>[địa chỉ công ty]</strong></li>
+            </ul>
+            <a class="btn" href="#congty">Về đầu trang</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>Chú hề Trần Thịnh, mang tiếng cười đến mọi nhà.</footer>
+
+    <script>
+      // Quản lý chế độ ngày/đêm và đồng bộ aria-pressed / aria-label
+      const R = document.documentElement;
+      const btn = document.getElementById("mode");
+      const isDark = () =>
+        R.dataset.theme
+          ? R.dataset.theme === "dark"
+          : matchMedia("(prefers-color-scheme:dark)").matches;
+      const syncModeUI = () => {
+        const dark = isDark();
+        btn.setAttribute("aria-pressed", String(dark));
+        btn.setAttribute(
+          "aria-label",
+          dark ? "Bật chế độ ngày" : "Bật chế độ đêm",
+        );
+      };
+      try {
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme) R.dataset.theme = savedTheme;
+      } catch (e) {}
+      syncModeUI();
+      btn.onclick = () => {
+        R.dataset.theme = isDark() ? "light" : "dark";
+        syncModeUI();
+        try {
+          localStorage.setItem("theme", R.dataset.theme);
+        } catch (e) {}
+      };
+
+      // Hiệu ứng xuất hiện khi cuộn & kích hoạt mở rèm tại #congty
+      if ("IntersectionObserver" in window) {
+        R.classList.add("js");
+        const io = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                io.unobserve(entry.target);
+              }
+            }),
+          { threshold: 0.15 },
+        );
+        document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+
+        const curtainSection = document.querySelector("[data-curtain]");
+        if (curtainSection) {
+          const cio = new IntersectionObserver(
+            (entries) =>
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("open");
+                  cio.unobserve(entry.target);
+                }
+              }),
+            { threshold: 0.2 },
+          );
+          cio.observe(curtainSection);
+        }
+      } else {
+        document
+          .querySelectorAll("[data-curtain]")
+          .forEach((el) => el.classList.add("open"));
+      }
+
+      // Đồng bộ thanh tiến trình, mục điều hướng, cột timeline và parallax qua rAF
+      const links = [...document.querySelectorAll("nav a")];
+      const sections = links.map((a) => ({
+        link: a,
+        el: document.querySelector(a.hash),
+      }));
+      const bar = document.getElementById("bar");
+      const fill = document.getElementById("fill");
+      const lineWrap = fill.parentElement;
+      const balls = [...document.querySelectorAll(".ball")];
+      const reducedMotion = matchMedia(
+        "(prefers-reduced-motion:reduce)",
+      ).matches;
+
+      let curLink = null;
+      let ticking = false;
+
+      function updateScrollUI() {
+        ticking = false;
+        const y = scrollY;
+        const h = innerHeight;
+        const maxScroll = Math.max(1, R.scrollHeight - h);
+        const progress = Math.min(1, Math.max(0, y / maxScroll));
+
+        bar.style.transform = `translateX(${progress * (R.clientWidth - 12)}px)`;
+
+        let active = sections[0];
+        for (const item of sections) {
+          if (item.el && item.el.getBoundingClientRect().top < h * 0.45)
+            active = item;
+        }
+        if (active && active.link !== curLink) {
+          curLink = active.link;
+          links.forEach((a) => a.classList.toggle("on", a === curLink));
+          const navEl = curLink.parentElement;
+          navEl.scrollTo({
+            left: curLink.offsetLeft - navEl.offsetLeft - 20,
+            behavior: reducedMotion ? "auto" : "smooth",
+          });
+        }
+
+        const lineRect = lineWrap.getBoundingClientRect();
+        const fillRatio = Math.max(
+          0,
+          Math.min(1, (h * 0.7 - lineRect.top) / Math.max(1, lineRect.height)),
+        );
+        fill.style.transform = `scaleY(${fillRatio})`;
+
+        if (!reducedMotion) {
+          balls.forEach((b) => {
+            b.style.transform = `translate3d(0,${y * Number(b.dataset.p || 0)}px,0)`;
+          });
+        }
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateScrollUI);
+        }
+      }
+
+      addEventListener("scroll", onScroll, { passive: true });
+      addEventListener("resize", onScroll);
+      updateScrollUI();
+
+      // Chuyển đổi giữa 2 gói dịch vụ tại #dichvu (mới thêm)
+      const svTabs = [...document.querySelectorAll(".sv-tab")];
+      svTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          svTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute("aria-selected", String(active));
+            const panel = document.getElementById(t.dataset.target);
+            if (panel) panel.hidden = !active;
+          });
+        });
+      });
+
+      // Hiệu ứng chạy chữ hiển thị từ từ khi cuộn tại #hanhtrinh (mới thêm)
+      const flowEls = [...document.querySelectorAll(".story-flow")];
+      function revealVisibleStories() {
+        const triggerY = innerHeight * 0.92;
+        flowEls.forEach((el) => {
+          if (
+            !el.classList.contains("is-visible") &&
+            el.getBoundingClientRect().top <= triggerY
+          ) {
+            el.classList.add("is-visible");
+          }
+        });
+      }
+      if ("IntersectionObserver" in window) {
+        const flowIO = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                flowIO.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.01 },
+        );
+        flowEls.forEach((el) => flowIO.observe(el));
+        addEventListener("scroll", revealVisibleStories, { passive: true });
+        revealVisibleStories();
+      } else {
+        flowEls.forEach((el) => el.classList.add("is-visible"));
+      }
+    </script>
+  </body>
+</html>
